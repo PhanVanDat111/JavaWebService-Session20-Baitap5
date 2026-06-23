@@ -1,0 +1,47 @@
+### Đăng nhập
+POST http://localhost:8085/api/concert/auth/login
+Content-Type: application/json
+
+{
+  "email": "fan1@example.com",
+  "password": "123456"
+}
+
+### Xem danh mục vé khả dụng
+GET http://localhost:8085/api/concert/tickets/available
+
+### Checkout thành công khi mock QR hoạt động
+POST http://localhost:8085/api/concert/bookings/checkout
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "ticketCategoryId": 1,
+      "quantity": 1
+    },
+    {
+      "ticketCategoryId": 2,
+      "quantity": 2
+    }
+  ]
+}
+
+### Đăng xuất
+POST http://localhost:8085/api/concert/auth/logout
+Authorization: Bearer {{accessToken}}
+
+### Dùng lại token cũ, mong đợi 401
+POST http://localhost:8085/api/concert/bookings/checkout
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "ticketCategoryId": 1,
+      "quantity": 1
+    }
+  ]
+}
